@@ -5,7 +5,8 @@ Here's a review of each one:
 
 * [arcs.scad]
 * [aws_fabric_tiles.scad](https://github.com/jeffbarr/OpenSCADObjects#aws_fabric_tilesscad)
-* [barbell_tiles.scad]
+* [barbell_tiles.scad](https://github.com/jeffbarr/OpenSCADObjects/blob/main/barbell_tile.scad)
+* [candy_cane.scad](https://github.com/jeffbarr/OpenSCADObjects/blob/main/candy_cane.scad)
 * [dentist_square.scad](https://github.com/jeffbarr/OpenSCADObjects#dentist_squarescad)
 * [diamonds.scad](https://github.com/jeffbarr/OpenSCADObjects#diamondsscad)
 * [fan_blades.scad]
