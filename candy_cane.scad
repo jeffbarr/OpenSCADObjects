@@ -1,10 +1,8 @@
 // Striped candy canes
 
-// - Clean up total mess in main
 // - Grid, rotary, heart, and other layouts
 // - Test with fabric
-// - Reverse angle for right-side cane?
-// - Check in
+// - Reverse stripe angle for right-side cane?
 //
 
 /* [Base] */
@@ -303,20 +301,17 @@ module RenderCandyCane2D(LeftRight, LegLength, LegWidth, HookDiameter)
 	}
 }
 
+//
+// RenderCandyCane3D - Render a striped candy cane (leg on left or right) atop a candy-cane shaped base.
+//
+
 module RenderCandyCane3D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder)
 {
-	// EXPLAIN THIS
 	intersection()
 	{
-		// Candy cane shape
-		linear_extrude(CandyCaneHeight + StripeHeight)
-		{
-			RenderCandyCane2D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter);
-		}
-
 		union()
 		{
-			// Actual candy cane
+			// Render candy cane base
 			Extruder(CandyCaneExtruder)
 			{
 				linear_extrude(CandyCaneHeight)
@@ -331,82 +326,51 @@ module RenderCandyCane3D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, Candy
 				RenderStripes(CandyCaneWidth(CandyCaneHookDiameter), CandyCaneLength(CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter), StripeHeight - .0001, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
 			}
 		}
+		
+		// Use candy cane shape to remove out-of-bounds stripes
+		linear_extrude(CandyCaneHeight + StripeHeight)
+		{
+			RenderCandyCane2D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter);
+		}
 	}
 }
-		
+	
 module main(Args)
 {
+	// Get the arguments
+	AddBase				  = Args.Base.AddBase;
+	BaseWidth             = Args.Base.BaseWidth;
+	BaseDepth             = Args.Base.BaseDepth;
+	BaseHeight            = Args.Base.BaseHeight;
+	BaseExtruder          = Args.Base.BaseExtruder;
+	StripeRotation        = Args.Stripe.StripeRotation;
+	StripeHeight          = Args.Stripe.StripeHeight;
+	Stripe1Width          = Args.Stripe.Stripe1Width;
+	Stripe2Width          = Args.Stripe.Stripe2Width;
+	Stripe3Width          = Args.Stripe.Stripe3Width;
+	StripeGap			  = Args.Stripe.StripeGap;
+	Stripe1Extruder       = Args.Stripe.Stripe1Extruder;
+	Stripe2Extruder       = Args.Stripe.Stripe2Extruder;
+	Stripe3Extruder       = Args.Stripe.Stripe3Extruder;
+	CandyCaneLegLength    = Args.CandyCane.CandyCaneLegLength;
+	CandyCaneLegWidth     = Args.CandyCane.CandyCaneLegWidth;			
+	CandyCaneHeight       = Args.CandyCane.CandyCaneHeight;	
+	CandyCaneHookDiameter = Args.CandyCane.CandyCaneHookDiameter;	
+	CandyCaneExtruder     = Args.CandyCane.CandyCaneExtruder;
+	
 	// Base
-	if (Args.Base.AddBase)
+	if (AddBase)
 	{
-		RenderBase(Args.Base.BaseWidth, Args.Base.BaseDepth, Args.Base.BaseHeight, Args.Base.BaseExtruder);
+		RenderBase(BaseWidth, BaseDepth, BaseHeight, BaseExtruder);
 	}
 	
 	// Striped Candy Canes
-	CandyCaneElevation = Args.Base.AddBase ? Args.Base.BaseHeight : 0;
+	CandyCaneElevation = AddBase ? BaseHeight : 0;
 	
 	// Rise above the base (if any)
 	translate([0, 0, CandyCaneElevation])
 	{
-		// BEGIN TEMPORARY TEST CODE
-		StripeRotation        = Args.Stripe.StripeRotation;
-		StripeHeight          = Args.Stripe.StripeHeight;
-		Stripe1Width          = Args.Stripe.Stripe1Width;
-		Stripe2Width          = Args.Stripe.Stripe2Width;
-		Stripe3Width          = Args.Stripe.Stripe3Width;
-		StripeGap			  = Args.Stripe.StripeGap;
-		Stripe1Extruder       = Args.Stripe.Stripe1Extruder;
-		Stripe2Extruder       = Args.Stripe.Stripe2Extruder;
-		Stripe3Extruder       = Args.Stripe.Stripe3Extruder;
-		CandyCaneLegLength    = Args.CandyCane.CandyCaneLegLength;
-		CandyCaneLegWidth     = Args.CandyCane.CandyCaneLegWidth;			
-		CandyCaneHeight       = Args.CandyCane.CandyCaneHeight;	
-		CandyCaneHookDiameter = Args.CandyCane.CandyCaneHookDiameter;	
-		CandyCaneExtruder     = Args.CandyCane.CandyCaneExtruder;
-
-		translate([1, 2, 0])
-		{
-			RenderCandyCane3D(false, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
-		}
-
-		translate([2, 2, 0])
-		{
-			RenderCandyCane3D(true, CandyCaneLegLength / 2, CandyCaneLegWidth /2 , CandyCaneHookDiameter / 2, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
-		}
-
-		translate([CandyCaneLegWidth / 2 + 5, 2, 0])
-		{
-			RenderCandyCane3D(true, CandyCaneLegLength / 4, CandyCaneLegWidth /4 , CandyCaneHookDiameter / 4, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
-		}
-		
-		
-		translate([2 + CandyCaneWidth(CandyCaneHookDiameter), 2, 0])
-		{
-			RenderCandyCane3D(true, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
-		}
-
-		translate([3 * Args.Base.BaseWidth / 4, Args.Base.BaseDepth / 2, 0])
-		{
-			for (Rot = [0 : 30 : 360])
-			{
-				rotate([0, 0, Rot])
-				{
-					translate([0, 7, 0])
-					{
-						RenderCandyCane3D(true, CandyCaneLegLength / 4, CandyCaneLegWidth /4 , CandyCaneHookDiameter / 4, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
-					}
-				}
-			}
-		}
-
-		translate([3 * Args.Base.BaseWidth / 6, 25, 0])
-		{
-			rotate([0, 0, -90])
-			{
-				RenderCandyCane3D(true, CandyCaneLegLength / 2, CandyCaneLegWidth /2 , CandyCaneHookDiameter / 2, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
-			}
-		}
-		// END TEMPORARY TEST CODE
+		RenderCandyCane3D(false, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
 	}
 }
 
