@@ -1,5 +1,6 @@
 // Striped candy canes
 
+// - Tubular striped cane
 // - Grid, rotary, heart, and other layouts
 // - Test with fabric
 // - Reverse stripe angle for right-side cane?
@@ -301,6 +302,74 @@ module RenderCandyCane2D(LeftRight, LegLength, LegWidth, HookDiameter)
 	}
 }
 
+module RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter)
+{
+	translate([0, LegWidth / 2, 0])
+	{
+		union()
+		{
+			// Leg
+			translate([HookDiameter - LegWidth / 2, 0, LegWidth / 2])
+			{
+				rotate([-90, 0, 0])
+				{
+					cylinder(h=LegLength, d=LegWidth, center=false, $fn=99);
+				}
+			}
+			
+			// Hook
+			translate([HookDiameter - LegWidth - LegWidth / 2, LegLength, -LegWidth / 2])
+			{
+				rotate_extrude(angle=180, $fn=99)
+				{
+					translate([LegWidth, LegWidth, 0])
+					{
+						circle(d=LegWidth, $fn=99);
+					}
+				}
+			}
+			
+			// Hook Tip
+			translate([LegWidth / 2, LegLength, LegWidth / 2])
+			{
+					sphere(d=LegWidth, $fn=99);
+			}
+			
+			// Leg Tip
+			translate([HookDiameter - LegWidth / 2, 0, LegWidth / 2])
+			{
+				sphere(d=LegWidth, $fn=99);
+			}
+		}
+	}
+}
+
+module RenderCandyCaneTubular_Right(LegLength, LegWidth, HookDiameter)
+{
+	translate([HookDiameter / 2, 0, LegWidth / 2])
+	{
+		rotate([0, -180, 0])
+		{
+			translate([-HookDiameter / 2, 0, -LegWidth / 2])
+			{
+				RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter);
+			}
+		}
+	}
+}
+
+module RenderCandyCaneTubular(LeftRight, LegLength, LegWidth, HookDiameter)
+{
+	if (LeftRight)
+	{
+		RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter);
+	}
+	else
+	{
+		RenderCandyCaneTubular_Right(LegLength, LegWidth, HookDiameter);
+	}
+}
+
 //
 // RenderCandyCane3D - Render a striped candy cane (leg on left or right) atop a candy-cane shaped base.
 //
@@ -422,4 +491,5 @@ _Args =
 		  );
 			
 main(_Args);
-
+//RenderCandyCaneTubular_Left(_CandyCaneLegLength, _CandyCaneLegWidth, _CandyCaneHookDiameter);
+//RenderCandyCaneTubular_Right(_CandyCaneLegLength, _CandyCaneLegWidth, _CandyCaneHookDiameter);
