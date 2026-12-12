@@ -1,5 +1,6 @@
 // Striped candy canes
 
+// - Longer arm
 // - Tubular striped cane
 // - Grid, rotary, heart, and other layouts
 // - Test with fabric
@@ -241,54 +242,23 @@ module RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter)
 	}
 }
 
-//
-// RenderCandyCane2D_Right - Render candy cane with leg on the right.
-//
-
 module RenderCandyCane2D_Right(LegLength, LegWidth, HookDiameter)
 {
-	translate([0, LegWidth / 2, 0])
+	translate([HookDiameter / 2, 0, LegWidth / 2])
 	{
-		union()
+		rotate([0, -180, 0])
 		{
-			// Leg
-			translate([HookDiameter - LegWidth, 0, 0])
+			translate([-HookDiameter / 2, 0, -LegWidth / 2])
 			{
-				square([LegWidth, LegLength], center=false);
-			}
-			
-			// Hook
-			translate([HookDiameter / 2, LegLength, 0])
-			{
-				intersection()
-				{
-					difference()
-					{
-						circle(d=HookDiameter, $fn=99);
-						circle(d=HookDiameter - 2 * LegWidth, $fn=99);
-					}
-					
-					translate([-HookDiameter / 2, 0, 0])
-					{
-						square([HookDiameter, HookDiameter / 2], center=false);
-					}
-				}
-			}
-			
-			// Hook Tip
-			translate([LegWidth / 2, LegLength, 0])
-			{
-				circle(d=LegWidth, $fn=99);
-			}
-			
-			// 	Leg Tip
-			translate([HookDiameter - LegWidth / 2, 0, 0])
-			{
-				circle(d=LegWidth, $fn=99);
+				RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter);
 			}
 		}
 	}
 }
+
+//
+// RenderCandyCane2D_Right - Render candy cane with leg on the right.
+//
 
 module RenderCandyCane2D(LeftRight, LegLength, LegWidth, HookDiameter)
 {
