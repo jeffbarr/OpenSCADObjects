@@ -1,6 +1,8 @@
 // Striped candy canes
 
 // - Longer arm
+//  - 2D
+//  - Tubular
 // - Tubular striped cane
 // - Grid, rotary, heart, and other layouts
 // - Test with fabric
@@ -45,6 +47,9 @@ _StripeGap = 0.4;
 
 // Leg Length
 _CandyCaneLegLength = 100.0;
+
+// Arm Length
+_CandyCaneArmLength = 15.0;
 
 // Leg Width
 _CandyCaneLegWidth = 15;
@@ -200,7 +205,7 @@ module RenderStripes(BaseWidth, BaseDepth, Height, StripeRotation, Stripe1Width,
 // RenderCandyCane2D_Left - Render candy cane with leg on the left.
 //
 
-module RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter)
+module RenderCandyCane2D_Left(LegLength, ArmLength, LegWidth, HookDiameter)
 {
 	translate([0, LegWidth / 2, 0])
 	{
@@ -227,8 +232,14 @@ module RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter)
 				}
 			}
 			
+			// Arm
+			translate([HookDiameter - LegWidth, LegLength - ArmLength, 0])
+			{
+				square([LegWidth, ArmLength], center=false);
+			}
+			
 			// Hook Tip
-			translate([HookDiameter - LegWidth / 2, LegLength, 0])
+			translate([HookDiameter - LegWidth / 2, LegLength - ArmLength, 0])
 			{
 				circle(d=LegWidth, $fn=99);
 			}
@@ -242,7 +253,7 @@ module RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter)
 	}
 }
 
-module RenderCandyCane2D_Right(LegLength, LegWidth, HookDiameter)
+module RenderCandyCane2D_Right(LegLength, ArmLength, LegWidth, HookDiameter)
 {
 	translate([HookDiameter / 2, 0, LegWidth / 2])
 	{
@@ -250,7 +261,7 @@ module RenderCandyCane2D_Right(LegLength, LegWidth, HookDiameter)
 		{
 			translate([-HookDiameter / 2, 0, -LegWidth / 2])
 			{
-				RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter);
+				RenderCandyCane2D_Left(LegLength, ArmLength, LegWidth, HookDiameter);
 			}
 		}
 	}
@@ -260,15 +271,15 @@ module RenderCandyCane2D_Right(LegLength, LegWidth, HookDiameter)
 // RenderCandyCane2D_Right - Render candy cane with leg on the right.
 //
 
-module RenderCandyCane2D(LeftRight, LegLength, LegWidth, HookDiameter)
+module RenderCandyCane2D(LeftRight, LegLength, ArmLength, LegWidth, HookDiameter)
 {
 	if (LeftRight)
 	{
-		RenderCandyCane2D_Left(LegLength, LegWidth, HookDiameter);
+		RenderCandyCane2D_Left(LegLength, ArmLength, LegWidth, HookDiameter);
 	}
 	else
 	{
-		RenderCandyCane2D_Right(LegLength, LegWidth, HookDiameter);
+		RenderCandyCane2D_Right(LegLength, ArmLength, LegWidth, HookDiameter);
 	}
 }
 
@@ -344,7 +355,7 @@ module RenderCandyCaneTubular(LeftRight, LegLength, LegWidth, HookDiameter)
 // RenderCandyCane3D - Render a striped candy cane (leg on left or right) atop a candy-cane shaped base.
 //
 
-module RenderCandyCane3D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder)
+module RenderCandyCane3D(LeftRight, CandyCaneLegLength, CandyCaneArmLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder)
 {
 	intersection()
 	{
@@ -355,7 +366,7 @@ module RenderCandyCane3D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, Candy
 			{
 				linear_extrude(CandyCaneHeight)
 				{
-					RenderCandyCane2D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter);
+					RenderCandyCane2D(LeftRight, CandyCaneLegLength, CandyCaneArmLength, CandyCaneLegWidth, CandyCaneHookDiameter);
 				}
 			}
 			
@@ -369,7 +380,7 @@ module RenderCandyCane3D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, Candy
 		// Use candy cane shape to remove out-of-bounds stripes
 		linear_extrude(CandyCaneHeight + StripeHeight)
 		{
-			RenderCandyCane2D(LeftRight, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter);
+			RenderCandyCane2D(LeftRight, CandyCaneLegLength, CandyCaneArmLength, CandyCaneLegWidth, CandyCaneHookDiameter);
 		}
 	}
 }
@@ -392,6 +403,7 @@ module main(Args)
 	Stripe2Extruder       = Args.Stripe.Stripe2Extruder;
 	Stripe3Extruder       = Args.Stripe.Stripe3Extruder;
 	CandyCaneLegLength    = Args.CandyCane.CandyCaneLegLength;
+	CandyCaneArmLength    = Args.CandyCane.CandyCaneArmLength;
 	CandyCaneLegWidth     = Args.CandyCane.CandyCaneLegWidth;			
 	CandyCaneHeight       = Args.CandyCane.CandyCaneHeight;	
 	CandyCaneHookDiameter = Args.CandyCane.CandyCaneHookDiameter;	
@@ -409,7 +421,7 @@ module main(Args)
 	// Rise above the base (if any)
 	translate([0, 0, CandyCaneElevation])
 	{
-		RenderCandyCane3D(false, CandyCaneLegLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
+		RenderCandyCane3D(true, CandyCaneLegLength, CandyCaneArmLength, CandyCaneLegWidth, CandyCaneHookDiameter, CandyCaneHeight, StripeHeight, StripeRotation, Stripe1Width, Stripe2Width, Stripe3Width, StripeGap, CandyCaneExtruder, Stripe1Extruder, Stripe2Extruder, Stripe3Extruder);
 	}
 }
 
@@ -444,7 +456,8 @@ _CandyCaneArgs =
 	object(
 			[
 				["CandyCaneHeight",			_CandyCaneHeight],
-				["CandyCaneLegLength",		_CandyCaneLegLength],	
+				["CandyCaneLegLength",		_CandyCaneLegLength],
+				["CandyCaneArmLength",		_CandyCaneArmLength],
 				["CandyCaneLegWidth",		_CandyCaneLegWidth],
 				["CandyCaneHookDiameter",	_CandyCaneHookDiameter],
 				["CandyCaneExtruder",		_CandyCaneExtruder]
