@@ -1,8 +1,7 @@
 // Striped candy canes
 
-// - Arm control:
-//  - Tubular
 //
+// - Tubular cane left/right are wrong
 // - Tubular striped cane
 // - Grid, rotary, heart, and other layouts
 // - Test with fabric
@@ -244,7 +243,7 @@ module RenderCandyCane2D_Left(LegLength, ArmLength, LegWidth, HookDiameter)
 				circle(d=LegWidth, $fn=99);
 			}
 			
-			// 	Leg Tip
+			// Leg Tip
 			translate([LegWidth / 2, 0, 0])
 			{
 				circle(d=LegWidth, $fn=99);
@@ -283,7 +282,7 @@ module RenderCandyCane2D(LeftRight, LegLength, ArmLength, LegWidth, HookDiameter
 	}
 }
 
-module RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter)
+module RenderCandyCaneTubular_Left(LegLength, ArmLength, LegWidth, HookDiameter)
 {
 	translate([0, LegWidth / 2, 0])
 	{
@@ -310,8 +309,17 @@ module RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter)
 				}
 			}
 			
+			// Arm
+			translate([LegWidth / 2, LegLength - ArmLength, LegWidth / 2])
+			{
+				rotate([-90, 0, 0])
+				{
+					cylinder(h=ArmLength, d=LegWidth, center=false, $fn=99);
+				}
+			}
+			
 			// Hook Tip
-			translate([LegWidth / 2, LegLength, LegWidth / 2])
+			translate([LegWidth / 2, LegLength - ArmLength, LegWidth / 2])
 			{
 					sphere(d=LegWidth, $fn=99);
 			}
@@ -325,7 +333,7 @@ module RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter)
 	}
 }
 
-module RenderCandyCaneTubular_Right(LegLength, LegWidth, HookDiameter)
+module RenderCandyCaneTubular_Right(LegLength, ArmLength, LegWidth, HookDiameter)
 {
 	translate([HookDiameter / 2, 0, LegWidth / 2])
 	{
@@ -339,15 +347,15 @@ module RenderCandyCaneTubular_Right(LegLength, LegWidth, HookDiameter)
 	}
 }
 
-module RenderCandyCaneTubular(LeftRight, LegLength, LegWidth, HookDiameter)
+module RenderCandyCaneTubular(LeftRight, LegLength, ArmLength, LegWidth, HookDiameter)
 {
 	if (LeftRight)
 	{
-		RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter);
+		RenderCandyCaneTubular_Left(LegLength, ArmLength, LegWidth, HookDiameter);
 	}
 	else
 	{
-		RenderCandyCaneTubular_Right(LegLength, LegWidth, HookDiameter);
+		RenderCandyCaneTubular_Right(LegLength, ArmLength, LegWidth, HookDiameter);
 	}
 }
 
@@ -474,5 +482,5 @@ _Args =
 		  );
 			
 main(_Args);
-//RenderCandyCaneTubular_Left(_CandyCaneLegLength, _CandyCaneLegWidth, _CandyCaneHookDiameter);
-//RenderCandyCaneTubular_Right(_CandyCaneLegLength, _CandyCaneLegWidth, _CandyCaneHookDiameter);
+//RenderCandyCaneTubular_Left(_CandyCaneLegLength, _CandyCaneArmLength, _CandyCaneLegWidth, _CandyCaneHookDiameter);
+//RenderCandyCaneTubular_Right(_CandyCaneLegLength, _CandyCaneArmLength, _CandyCaneLegWidth, _CandyCaneHookDiameter);
