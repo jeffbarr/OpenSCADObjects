@@ -1,7 +1,6 @@
 // Striped candy canes
 
 //
-// - Tubular cane left/right are wrong
 // - Tubular striped cane
 // - Grid, rotary, heart, and other layouts
 // - Test with fabric
@@ -289,7 +288,7 @@ module RenderCandyCaneTubular_Left(LegLength, ArmLength, LegWidth, HookDiameter)
 		union()
 		{
 			// Leg
-			translate([HookDiameter - LegWidth / 2, 0, LegWidth / 2])
+			translate([LegWidth / 2, 0, LegWidth / 2])
 			{
 				rotate([-90, 0, 0])
 				{
@@ -310,7 +309,7 @@ module RenderCandyCaneTubular_Left(LegLength, ArmLength, LegWidth, HookDiameter)
 			}
 			
 			// Arm
-			translate([LegWidth / 2, LegLength - ArmLength, LegWidth / 2])
+			translate([HookDiameter - LegWidth / 2, LegLength - ArmLength, LegWidth / 2])
 			{
 				rotate([-90, 0, 0])
 				{
@@ -319,13 +318,13 @@ module RenderCandyCaneTubular_Left(LegLength, ArmLength, LegWidth, HookDiameter)
 			}
 			
 			// Hook Tip
-			translate([LegWidth / 2, LegLength - ArmLength, LegWidth / 2])
+			translate([HookDiameter - LegWidth / 2, LegLength - ArmLength, LegWidth / 2])
 			{
 					sphere(d=LegWidth, $fn=99);
 			}
 			
 			// Leg Tip
-			translate([HookDiameter - LegWidth / 2, 0, LegWidth / 2])
+			translate([LegWidth / 2, 0, LegWidth / 2])
 			{
 				sphere(d=LegWidth, $fn=99);
 			}
