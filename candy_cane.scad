@@ -147,7 +147,7 @@ module RenderStripes(BaseWidth, BaseDepth, Height, StripeRotation, Stripe1Width,
 	intersection()
 	{
 		// Stripes
-		translate([MaxBaseWidthDepth / 2, MaxBaseWidthDepth / 2, 0])
+		translate([MaxBaseWidthDepth / 2, MaxBaseWidthDepth / 2, 0.001])
 		{
 			rotate([0, 0, StripeRotation])
 			{
@@ -341,7 +341,7 @@ module RenderCandyCaneTubular_Right(LegLength, ArmLength, LegWidth, HookDiameter
 		{
 			translate([-HookDiameter / 2, 0, -LegWidth / 2])
 			{
-				RenderCandyCaneTubular_Left(LegLength, LegWidth, HookDiameter);
+				RenderCandyCaneTubular_Left(LegLength, ArmLength, LegWidth, HookDiameter);
 			}
 		}
 	}
